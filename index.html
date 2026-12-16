@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc Mừng Sinh Nhật Trần Thị Ninh • 24/12/1999</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background floating petals & sparkles -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- Topbar / Sound & Celebration controls -->
+  <header class="topbar">
+    <div class="brand-pill">
+      <span class="paw-icon" aria-hidden="true">🐾</span>
+      <span>24 • 12 • 1999</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="sound-toggle" class="pill-btn" type="button" aria-pressed="false" title="Bật/tắt âm thanh mèo & nhạc nhẹ">
+        <span id="sound-icon">🔇</span>
+        <span id="sound-label">Âm thanh: Tắt</span>
+      </button>
+      <button id="celebrate-btn" class="pill-btn accent" type="button">
+        <span>✨ Tung pháo hoa</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Hero Banner -->
+    <section class="hero-card" aria-label="Lời chúc mừng sinh nhật">
+      <div class="hero-badge" id="birthday-status-badge">
+        🎂 Happy Birthday • 24 Tháng 12
+      </div>
+
+      <h1 class="hero-title">
+        Chúc Mừng Sinh Nhật<br />
+        <span class="recipient-name">Trần Thị Ninh</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Chúc cô gái sinh ngày <strong>24/12/1999</strong> một tuổi mới thật dịu dàng,
+        rực rỡ như nắng sớm, luôn bình an, hạnh phúc và lúc nào cũng có những chú mèo nhỏ quấn quýt bên thềm.
+      </p>
+
+      <!-- Interactive Birthday Cake -->
+      <div class="cake-widget" aria-label="Bánh sinh nhật tương tác">
+        <div class="candles-row" id="candles-row">
+          <button class="candle lit" type="button" data-candle="1" aria-label="Ngọn nến 1 - bấm để thổi">
+            <span class="flame"></span>
+            <span class="wick"></span>
+            <span class="wax"></span>
+          </button>
+          <button class="candle lit" type="button" data-candle="2" aria-label="Ngọn nến 2 - bấm để thổi">
+            <span class="flame"></span>
+            <span class="wick"></span>
+            <span class="wax"></span>
+          </button>
+          <button class="candle lit" type="button" data-candle="3" aria-label="Ngọn nến 3 - bấm để thổi">
+            <span class="flame"></span>
+            <span class="wick"></span>
+            <span class="wax"></span>
+          </button>
+        </div>
+        <div class="cake-body">
+          <div class="cake-icing"></div>
+          <div class="cake-label">24 • 12 • Ninh</div>
+        </div>
+        <p class="cake-hint" id="cake-hint">
+          ✨ Chạm vào từng ngọn nến để thổi nến và ước một điều thật đẹp nhé!
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Side-by-Side Dual Section: Cat Portal (Left) + Beautiful Wishes (Right) -->
+    <section class="dual-showcase" aria-label="Khu vườn mèo và những câu chúc đẹp">
+      <!-- LEFT: Mục Con Mèo -> Bấm vào là Khu Vườn Mèo -->
+      <article class="panel cat-portal-panel">
+        <div class="panel-header">
+          <h2>Khu Vườn Mèo Của Ninh</h2>
+          <p>
+            Một khu vườn ngập nắng và hoa dành riêng cho cô nàng yêu mèo.
+            Bấm vào bé mèo bên dưới để bước vào khu vườn nhé!
+          </p>
+        </div>
+
+        <button
+          id="open-cat-garden-btn"
+          class="cat-portal-button"
+          type="button"
+          aria-label="Bấm vào con mèo để mở Khu Vườn Mèo"
+        >
+          <span class="portal-glow" aria-hidden="true"></span>
+          <span class="portal-flowers" aria-hidden="true">🌸 🌼 🌷 🌿</span>
+
+          <!-- Cute SVG Hero Cat -->
+          <svg class="portal-cat-svg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Grass & shadow -->
+            <ellipse cx="110" cy="176" rx="68" ry="14" fill="#d9ead3" />
+            <!-- Tail -->
+            <path class="cat-tail" d="M152 152 C188 148, 196 105, 174 96 C160 90, 155 110, 166 116" fill="none" stroke="#f4a261" stroke-width="14" stroke-linecap="round" />
+            <!-- Body -->
+            <ellipse cx="110" cy="140" rx="46" ry="38" fill="#ffd6a5" />
+            <ellipse cx="110" cy="146" rx="28" ry="26" fill="#fff8f0" />
+            <!-- Paws -->
+            <ellipse cx="88" cy="170" rx="13" ry="9" fill="#fff8f0" stroke="#f4a261" stroke-width="2" />
+            <ellipse cx="132" cy="170" rx="13" ry="9" fill="#fff8f0" stroke="#f4a261" stroke-width="2" />
+            <!-- Head -->
+            <circle cx="110" cy="88" r="42" fill="#ffd6a5" />
+            <!-- Ears -->
+            <polygon points="74,66 66,28 96,52" fill="#f4a261" />
+            <polygon points="76,60 72,36 91,52" fill="#ffb5a7" />
+            <polygon points="146,66 154,28 124,52" fill="#f4a261" />
+            <polygon points="144,60 148,36 129,52" fill="#ffb5a7" />
+            <!-- Forehead stripes -->
+            <path d="M102 50 L102 60 M110 48 L110 61 M118 50 L118 60" stroke="#e76f51" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Birthday party hat -->
+            <polygon points="110,10 92,48 128,48" fill="#ff758f" />
+            <path d="M96 40 L124 40 M101 30 L119 30" stroke="#ffe5ec" stroke-width="3" />
+            <circle cx="110" cy="10" r="6" fill="#ffd166" />
+            <!-- Face -->
+            <ellipse cx="93" cy="88" rx="6" ry="7.5" fill="#2b2d42" class="cat-eye" />
+            <circle cx="95" cy="85" r="2.2" fill="#ffffff" />
+            <ellipse cx="127" cy="88" rx="6" ry="7.5" fill="#2b2d42" class="cat-eye" />
+            <circle cx="129" cy="85" r="2.2" fill="#ffffff" />
+            <!-- Cheeks -->
+            <ellipse cx="80" cy="98" rx="7" ry="4" fill="#ff8fa3" opacity="0.7" />
+            <ellipse cx="140" cy="98" rx="7" ry="4" fill="#ff8fa3" opacity="0.7" />
+            <!-- Nose & smile -->
+            <polygon points="106,96 114,96 110,101" fill="#ff758f" />
+            <path d="M102 103 Q106 108 110 102 Q114 108 118 103" fill="none" stroke="#4a3728" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Whiskers -->
+            <path d="M64 89 L80 92 M62 98 L79 98 M156 89 L140 92 M158 98 L141 98" stroke="#8d6e63" stroke-width="2" stroke-linecap="round" />
+            <!-- Collar & heart bell -->
+            <path d="M84 117 Q110 127 136 117" fill="none" stroke="#ff4d6d" stroke-width="6" stroke-linecap="round" />
+            <circle cx="110" cy="124" r="6" fill="#ffd166" />
+          </svg>
+
+          <span class="portal-cta">
+            <span>🐾 Bấm vào đây để vào Khu Vườn Mèo</span>
+          </span>
+        </button>
+
+        <div class="portal-preview-stats">
+          <div class="stat-chip">🐱 6+ bé mèo đáng yêu</div>
+          <div class="stat-chip">🧶 Tung bóng len & cho ăn</div>
+          <div class="stat-chip">💕 Vuốt ve nhận lời chúc</div>
+        </div>
+      </article>
+
+      <!-- RIGHT: Mục Các Câu Chúc Đẹp -->
+      <article class="panel wishes-panel">
+        <div class="panel-header">
+          <span class="panel-tag wish-tag">Lời Chúc Dành Riêng Cho Ninh</span>
+          <p>
+            Mỗi tấm thiệp là một lời chúc chân thành gửi đến Trần Thị Ninh nhân ngày 24/12.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="wish-filters" role="tablist" aria-label="Chủ đề lời chúc">
+          <button class="filter-chip active" type="button" data-category="all">Tất cả</button>
+          <button class="filter-chip" type="button" data-category="gentle">Dịu dàng</button>
+          <button class="filter-chip" type="button" data-category="bright">Tuổi mới rực rỡ</button>
+          <button class="filter-chip" type="button" data-category="cat">Hội yêu mèo</button>
+          <button class="filter-chip" type="button" data-category="poem">Thơ ngắn</button>
+        </div>
+
+        <!-- Featured Wish Spotlight Card -->
+        <div class="featured-wish-box" id="featured-wish-box">
+          <div class="wish-quote-mark" aria-hidden="true">“</div>
+          <p class="featured-wish-text" id="featured-wish-text"></p>
+          <div class="featured-wish-footer">
+            <span class="featured-wish-author" id="featured-wish-author"></span>
+            <div class="featured-wish-actions">
+              <button id="random-wish-btn" class="mini-btn" type="button">🎲 Lời chúc khác</button>
+              <button id="heart-wish-btn" class="mini-btn heart-btn" type="button">🤍 Yêu thích</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scrollable Cards List -->
+        <div class="wishes-list" id="wishes-list"></div>
+
+        <!-- Add Custom Wish Form -->
+        <form id="custom-wish-form" class="custom-wish-form">
+          <h3>💌 Viết thêm lời chúc gửi Ninh</h3>
+          <div class="form-row">
+            <input
+              id="wish-sender-input"
+              type="text"
+              maxlength="40"
+              placeholder="Tên của bạn (vd: Người thương, Bạn thân...)"
+              required
+            />
+          </div>
+          <div class="form-row">
+            <textarea
+              id="wish-text-input"
+              rows="2"
+              maxlength="240"
+              placeholder="Viết một lời chúc thật đẹp cho Trần Thị Ninh..."
+              required
+            ></textarea>
+          </div>
+          <button class="submit-wish-btn" type="submit">✨ Gửi lời chúc lên bảng</button>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <!-- INTERACTIVE CAT GARDEN OVERLAY / VIEW -->
+  <section
+    id="cat-garden-view"
+    class="cat-garden-overlay"
+    aria-hidden="true"
+    aria-label="Khu vườn mèo tương tác"
+  >
+    <div class="garden-topbar">
+      <button id="close-cat-garden-btn" class="garden-back-btn" type="button">
+        ← Quay lại trang chúc mừng
+      </button>
+      <div class="garden-title-wrap">
+        <h2>🌸 Khu Vườn Mèo Của Trần Thị Ninh</h2>
+        <span id="garden-happiness" class="happiness-pill">💕 Độ vui vẻ: 100% • Đã vuốt ve: 0 lần</span>
+      </div>
+      <div class="garden-controls">
+        <button id="spawn-cat-btn" class="garden-action-btn" type="button">🐱 Thêm mèo con</button>
+        <button id="feed-cats-btn" class="garden-action-btn" type="button">🐟 Cho mèo ăn</button>
+        <button id="toss-yarn-btn" class="garden-action-btn" type="button">🧶 Thả bóng len</button>
+        <button id="garden-confetti-btn" class="garden-action-btn accent" type="button">🎉 Chúc mừng!</button>
+      </div>
+    </div>
+
+    <!-- Interactive Garden Playground -->
+    <div class="garden-stage" id="garden-stage">
+      <!-- Sky & Sun -->
+      <div class="garden-sky">
+        <div class="garden-sun" aria-hidden="true"></div>
+        <div class="cloud cloud-1" aria-hidden="true"></div>
+        <div class="cloud cloud-2" aria-hidden="true"></div>
+      </div>
+
+      <!-- Scenery Layer -->
+      <div class="garden-horizon" aria-hidden="true">
+        <div class="hill hill-back"></div>
+        <div class="hill hill-front"></div>
+      </div>
+
+      <!-- Garden Props -->
+      <div class="garden-lawn" id="garden-lawn">
+        <!-- Cozy Cat House -->
+        <div class="cat-house" aria-hidden="true">
+          <div class="house-roof"></div>
+          <div class="house-body">
+            <div class="house-door"></div>
+            <div class="house-sign">Nhà Mèo</div>
+          </div>
+        </div>
+
+        <!-- Sakura Tree -->
+        <div class="sakura-tree" aria-hidden="true">
+          <div class="tree-canopy c1"></div>
+          <div class="tree-canopy c2"></div>
+          <div class="tree-canopy c3"></div>
+          <div class="tree-trunk"></div>
+        </div>
+
+        <!-- Food Bowl -->
+        <button id="food-bowl" class="food-bowl" type="button" title="Bấm để đổ đầy cá ngon cho mèo">
+          <span class="bowl-fish">🐟</span>
+          <span class="bowl-base"></span>
+        </button>
+
+        <!-- Dynamic interactive elements container (cats, yarn, hearts, butterflies) -->
+        <div id="garden-entities" class="garden-entities"></div>
+      </div>
+
+      <!-- Toast/Guide inside Garden -->
+      <div class="garden-guide-bar">
+        <span>💡 Mẹo: Chạm vào từng bé mèo để vuốt ve, nghe tiếng "meo" và đọc lời chúc bí mật dành cho Ninh!</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Dành thật nhiều yêu thương cho sinh nhật <strong>Trần Thị Ninh (24/12/1999)</strong> 🐾🎂</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
